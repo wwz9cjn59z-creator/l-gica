@@ -1,0 +1,22 @@
+# Enunciado: Escribe un programa que muestre por consola (con un print) los números de 1 a 100 (ambos incluidos y con un salto de línea entre cada impresión), sustituyendo los siguientes:
+ # Múltiplos de 3 por la palabra "fizz".
+ # Múltiplos de 5 por la palabra "buzz".
+ # Múltiplos de 3 y de 5 a la vez por la palabra "fizzbuzz"
+
+def main():
+    for index in range(1, 101):
+        divisible_by_three = index % 3 == 0
+        divisible_by_five = index % 5 == 0
+
+        if divisible_by_three and divisible_by_five:
+            print("fizzbuzz")
+        elif divisible_by_three:
+            print("fizz")
+        elif divisible_by_five:
+            print("buzz")
+        else:
+            print(index)
+
+
+if __name__ == "__main__":
+    main()
