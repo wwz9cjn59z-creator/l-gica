@@ -1,0 +1,24 @@
+# Enunciado: Escribe una función que calcule si un número dado es un número de Amstrong (o también llamado narcisista).
+
+def is_armstrong(number: int) -> bool:
+    if number < 0:
+        return False
+
+    total = 0
+    pow_value = len(str(number))
+
+    for character in str(number):
+        total += int(character) ** pow_value
+
+    return number == total
+
+
+def main():
+    print(is_armstrong(371))
+    print(is_armstrong(-371))
+    print(is_armstrong(372))
+    print(is_armstrong(0))
+
+
+if __name__ == "__main__":
+    main()
