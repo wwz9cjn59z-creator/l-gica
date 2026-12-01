@@ -1,0 +1,28 @@
+# Enunciado: Escribe una función que calcule y retorne el factorial de un número dado de forma recursiva.
+
+from typing import Optional
+
+
+def factorial(n: int) -> Optional[int]:
+    if n < 0:
+        return None
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+
+def show(n: int) -> None:
+    result = factorial(n)
+    print(result if result is not None else "No tiene factorial")
+
+
+def main():
+    show(0)
+    show(7)
+    show(10)
+    show(1)
+    show(-1)
+
+
+if __name__ == "__main__":
+    main()
