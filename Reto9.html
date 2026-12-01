@@ -1,0 +1,22 @@
+# Enunciado: Crea un programa se encargue de transformar un número decimal a binario sin utilizar funciones propias del lenguaje que lo hagan directamente.
+
+def decimal_to_binary(decimal: int) -> str:
+    number = decimal
+    binary = ""
+
+    while number != 0:
+        reminder = number % 2
+        number //= 2
+
+        binary = f"{reminder}{binary}"
+
+    return binary if binary else "0"
+
+
+def main():
+    print(decimal_to_binary(387))
+    print(decimal_to_binary(0))
+
+
+if __name__ == "__main__":
+    main()
