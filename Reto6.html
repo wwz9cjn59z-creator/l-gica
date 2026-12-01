@@ -1,0 +1,58 @@
+# Enunciado: Crea un programa que se encargue de calcular el aspect ratio de una imagen a partir de una url.
+
+import io
+import math
+import threading
+import urllib.request
+from dataclasses import dataclass
+
+from PIL import Image
+
+
+@dataclass
+class Quadruple:
+    h1: int
+    k1: int
+    h: int
+    k: int
+
+
+class Challenge5:
+
+    def aspect_ratio(self, url: str) -> None:
+
+        def task():
+            aspect_ratio_str = None
+            try:
+                request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(request) as response:
+                    image = Image.open(io.BytesIO(response.read()))
+
+                width, height = image.size
+                h, k = self._rational_aspect_ratio(height / width)
+                aspect_ratio_str = f"{k}:{h}"
+            except Exception:
+                pass
+
+            if aspect_ratio_str is not None:
+                print(f"El aspect ratio es {aspect_ratio_str}")
+            else:
+                print("No se ha podido calcular el aspect ratio")
+
+        threading.Thread(target=task).start()
+
+    def _rational_aspect_ratio(self, aspect_ratio: float):
+        precision = 1.0e-6
+        x = aspect_ratio
+        a = math.floor(x)
+        q = Quadruple(1, 0, a, 1)
+
+        while abs(x - a) > precision * q.k * q.k:
+            x = 1.0 / (x - a)
+            a = math.floor(x)
+            q = Quadruple(q.h, q.k, q.h1 + a * q.h, q.k1 + a * q.k)
+
+        return q.h, q.k
+
+
+Challenge5().aspect_ratio("https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png")
