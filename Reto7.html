@@ -1,0 +1,28 @@
+# Enunciado: Crea un programa que invierta el orden de una cadena de texto sin usar funciones propias del lenguaje que lo hagan de forma automática.
+
+def reverse(text: str) -> str:
+    text_count = len(text) - 1
+    reversed_text = ""
+    for index in range(text_count + 1):
+        reversed_text += text[text_count - index]
+    return reversed_text
+
+
+# Sin un bucle, mediante una función recursiva
+def recursive_reverse(text: str, index: int = 0, reversed_text: str = "") -> str:
+    text_count = len(text) - 1
+    new_reversed_text = reversed_text
+    new_reversed_text += text[text_count - index]
+    if index < text_count:
+        new_index = index + 1
+        new_reversed_text = recursive_reverse(text, new_index, new_reversed_text)
+    return new_reversed_text
+
+
+def main():
+    print(reverse("Hola mundo"))
+    print(recursive_reverse("Hola mundo"))
+
+
+if __name__ == "__main__":
+    main()
