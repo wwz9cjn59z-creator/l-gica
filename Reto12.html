@@ -1,31 +1,12 @@
-# Enunciado: Crea una función que reciba dos cadenas como parámetro (str1, str2) e imprima otras dos cadenas como salida (out1, out2).
-# out1 contendrá todos los caracteres presentes en la str1 pero NO estén presentes en str2.
-# out2 contendrá todos los caracteres presentes en la str2 pero NO estén presentes en str1.
-
-def print_non_common(str1: str, str2: str) -> None:
-    print(f"out1: {find_non_common(str1, str2)}")
-    print(f"out2: {find_non_common(str2, str1)}")
-
-
-def find_non_common(str1: str, str2: str) -> str:
-    out = ""
-    for character in str1.lower():
-        if character not in str2.lower():
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reto 12 — Caracteres no comunes</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b1020;color:#e8ecf7;font-family:Segoe UI,Arial}.slide{width:min(1100px,100%);padding:clamp(24px,5vw,56px);border:1px solid #29334b;border-radius:24px;background:#11182b}.eyebrow{color:#93a4ff;font-weight:bold;letter-spacing:.16em;text-transform:uppercase}.subtitle{color:#aab4ca;line-height:1.6}.code-window{overflow:hidden;border:1px solid #29334b;border-radius:14px;background:#090e19}.bar{padding:14px 18px;border-bottom:1px solid #202a3e;color:#8d99b2}.dots{display:inline-flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#06d6a0}.filename{margin-left:12px}pre{margin:0;padding:24px 32px;overflow:auto;color:#dce5f8;font:500 clamp(.78rem,1.6vw,.96rem)/1.7 Consolas,monospace}.keyword{color:#c792ea}.function{color:#82aaff}.footer{display:flex;justify-content:space-between;margin-top:20px;color:#7f8ba5;font-size:.82rem}</style></head><body><main class="slide"><p class="eyebrow">Programación · Reto 12</p><h1>Caracteres no comunes</h1><p class="subtitle">Recibe dos cadenas y devuelve los caracteres únicos de cada una que no aparecen en la otra.</p><section class="code-window"><div class="bar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="filename">Reto12.py</span></div><pre><code><span class="keyword">def</span> <span class="function">find_non_common</span>(str1: str, str2: str) -> str:
+    out = <span class="string">""</span>
+    <span class="keyword">for</span> character in str1.lower():
+        <span class="keyword">if</span> character <span class="keyword">not in</span> str2.lower():
             out += character
-    return out
+    <span class="keyword">return</span> out
 
+<span class="keyword">def</span> <span class="function">print_non_common</span>(str1: str, str2: str):
+    print(<span class="string">f"out1: {find_non_common(str1, str2)}"</span>)
+    print(<span class="string">f"out2: {find_non_common(str2, str1)}"</span>)
 
-# Otra solución utilizando funciones de orden superior
-def print_non_common_with_filter(str1: str, str2: str) -> None:
-    lower1 = str1.lower()
-    lower2 = str2.lower()
-    print(f"out1: {''.join(filter(lambda c: c not in lower2, lower1))}")
-    print(f"out2: {''.join(filter(lambda c: c not in lower1, lower2))}")
-
-
-print_non_common("brais", "moure")
-print_non_common("Me gusta Java", "Me gusta Kotlin")
-
-# Otra solución utilizando funciones de orden superior
-print_non_common_with_filter("brais", "moure")
-print_non_common_with_filter("Me gusta Java", "Me gusta Kotlin")
+print_non_common(<span class="string">"brais"</span>, <span class="string">"moure"</span>)</code></pre></section><div class="footer"><span>Una diapositiva · Solución en Python</span><span>Cadenas + conjuntos</span></div></main></body></html>

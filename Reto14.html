@@ -1,28 +1,13 @@
-# Enunciado: Escribe una función que calcule y retorne el factorial de un número dado de forma recursiva.
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reto 14 — Factorial recursivo</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b1020;color:#e8ecf7;font-family:Segoe UI,Arial}.slide{width:min(1100px,100%);padding:clamp(24px,5vw,56px);border:1px solid #29334b;border-radius:24px;background:#11182b}.eyebrow{color:#93a4ff;font-weight:bold;letter-spacing:.16em;text-transform:uppercase}.subtitle{color:#aab4ca;line-height:1.6}.code-window{overflow:hidden;border:1px solid #29334b;border-radius:14px;background:#090e19}.bar{padding:14px 18px;border-bottom:1px solid #202a3e;color:#8d99b2}.dots{display:inline-flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#06d6a0}.filename{margin-left:12px}pre{margin:0;padding:24px 32px;overflow:auto;color:#dce5f8;font:500 clamp(.78rem,1.6vw,.96rem)/1.7 Consolas,monospace}.keyword{color:#c792ea}.function{color:#82aaff}.footer{display:flex;justify-content:space-between;margin-top:20px;color:#7f8ba5;font-size:.82rem}</style></head><body><main class="slide"><p class="eyebrow">Programación · Reto 14</p><h1>Factorial recursivo</h1><p class="subtitle">Calcula y devuelve el factorial de un número usando recursividad y gestiona los valores negativos.</p><section class="code-window"><div class="bar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="filename">Reto14.py</span></div><pre><code><span class="keyword">from</span> typing <span class="keyword">import</span> Optional
 
-from typing import Optional
+<span class="keyword">def</span> <span class="function">factorial</span>(n: int) -> Optional[int]:
+    <span class="keyword">if</span> n &lt; <span class="number">0</span>: <span class="keyword">return</span> <span class="keyword">None</span>
+    <span class="keyword">if</span> n &lt;= <span class="number">1</span>: <span class="keyword">return</span> <span class="number">1</span>
+    <span class="keyword">return</span> n * factorial(n - <span class="number">1</span>)
 
-
-def factorial(n: int) -> Optional[int]:
-    if n < 0:
-        return None
-    if n <= 1:
-        return 1
-    return n * factorial(n - 1)
-
-
-def show(n: int) -> None:
+<span class="keyword">def</span> <span class="function">show</span>(n: int):
     result = factorial(n)
-    print(result if result is not None else "No tiene factorial")
+    print(result <span class="keyword">if</span> result <span class="keyword">is not</span> <span class="keyword">None</span> <span class="keyword">else</span> <span class="string">"No tiene factorial"</span>)
 
-
-def main():
-    show(0)
-    show(7)
-    show(10)
-    show(1)
-    show(-1)
-
-
-if __name__ == "__main__":
-    main()
+show(<span class="number">7</span>)
+show(-<span class="number">1</span>)</code></pre></section><div class="footer"><span>Una diapositiva · Solución en Python</span><span>Recursividad + casos base</span></div></main></body></html>

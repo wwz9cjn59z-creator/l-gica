@@ -1,73 +1,14 @@
-# Enunciado: Crea un programa que sea capaz de transformar texto natural a código morse y viceversa.
-# Debe detectar automáticamente de qué tipo se trata y realizar la conversión.
-# En morse se soporta raya "—", punto ".", un espacio " " entre letras o símbolos y dos espacios entre palabras "  ".
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reto 10 — Código Morse</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b1020;color:#e8ecf7;font-family:Segoe UI,Arial}.slide{width:min(1100px,100%);padding:clamp(24px,5vw,56px);border:1px solid #29334b;border-radius:24px;background:#11182b}.eyebrow{color:#93a4ff;font-weight:bold;letter-spacing:.16em;text-transform:uppercase}.subtitle{color:#aab4ca;line-height:1.6}.code-window{overflow:hidden;border:1px solid #29334b;border-radius:14px;background:#090e19}.bar{padding:14px 18px;border-bottom:1px solid #202a3e;color:#8d99b2}.dots{display:inline-flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#06d6a0}.filename{margin-left:12px}pre{margin:0;padding:24px 32px;overflow:auto;color:#dce5f8;font:500 clamp(.78rem,1.6vw,.96rem)/1.7 Consolas,monospace}.keyword{color:#c792ea}.function{color:#82aaff}.string{color:#c3e88d}.footer{display:flex;justify-content:space-between;margin-top:20px;color:#7f8ba5;font-size:.82rem}</style></head><body><main class="slide"><p class="eyebrow">Programación · Reto 10</p><h1>Código Morse</h1><p class="subtitle">Convierte texto natural a código Morse y descodifica Morse a texto, distinguiendo letras, símbolos y palabras.</p><section class="code-window"><div class="bar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="filename">Reto10.py</span></div><pre><code><span class="keyword">import</span> re
 
-import re
+<span class="keyword">def</span> <span class="function">decoder</span>(input_text: str) -> str:
+    natural_dict = {<span class="string">"A"</span>: <span class="string">".-"</span>, <span class="string">"B"</span>: <span class="string">"-..."</span>, ...}
+    morse_dict = {value: key <span class="keyword">for</span> key, value in natural_dict.items()}
 
+    <span class="keyword">if</span> re.search(<span class="string">r"[a-zA-Z0-9]"</span>, input_text):
+        <span class="comment"># Texto natural a Morse</span>
+        <span class="keyword">return</span> <span class="string">" "</span>.join(natural_dict.get(c.upper(), <span class="string">""</span>) <span class="keyword">for</span> c in input_text)
 
-def decoder(input_text: str) -> str:
-    decoded_input = ""
+    <span class="comment"># Morse a texto natural</span>
+    <span class="keyword">return</span> <span class="string">""</span>.join(morse_dict.get(symbol, <span class="string">""</span>) <span class="keyword">for</span> symbol in input_text.split())
 
-    natural_dict = {
-        "A": ".—", "N": "—.", "0": "—————",
-        "B": "—...", "Ñ": "——.——", "1": ".————",
-        "C": "—.—.", "O": "———", "2": "..———",
-        "CH": "————", "P": ".——.", "3": "...——",
-        "D": "—..", "Q": "——.—", "4": "....—",
-        "E": ".", "R": ".—.", "5": ".....",
-        "F": "..—.", "S": "...", "6": "—....",
-        "G": "——.", "T": "—", "7": "——...",
-        "H": "....", "U": "..—", "8": "———..",
-        "I": "..", "V": "...—", "9": "————.",
-        "J": ".———", "W": ".——", ".": ".—.—.—",
-        "K": "—.—", "X": "—..—", ",": "——..——",
-        "L": ".—..", "Y": "—.——", "?": "..——..",
-        "M": "——", "Z": "——..", '"': ".—..—.", "/": "—..—.",
-    }
-
-    morse_dict = {value: key for key, value in natural_dict.items()}
-
-    if re.search(r"[a-zA-Z0-9]", input_text):
-
-        # Natural
-
-        ch = False
-        upper_text = input_text.upper()
-
-        for index, character in enumerate(upper_text):
-            if not ch and character != " ":
-                next_index = index + 1
-                if character == "C" and next_index < len(upper_text) and upper_text[next_index] == "H":
-                    decoded_input += natural_dict["CH"]
-                    ch = True
-                else:
-                    decoded_input += natural_dict.get(character, "")
-
-                decoded_input += " "
-            else:
-                if not ch:
-                    decoded_input += " "
-                ch = False
-
-    elif "." in input_text or "—" in input_text:
-
-        # Morse
-
-        for word in input_text.split("  "):
-            for symbols in word.split(" "):
-                if symbols:
-                    decoded_input += morse_dict.get(symbols, "")
-            decoded_input += " "
-
-    return decoded_input
-
-
-def main():
-    natural_text = "Chocapic. Es una marca de cereales?"
-    morse_text = decoder(natural_text)
-    print(morse_text)
-    print(decoder(morse_text))
-
-
-if __name__ == "__main__":
-    main()
+print(<span class="function">decoder</span>(<span class="string">"Chocapic"</span>))</code></pre></section><div class="footer"><span>Una diapositiva · Solución en Python</span><span>Diccionarios + expresiones regulares</span></div></main></body></html>

@@ -1,58 +1,14 @@
-# Enunciado: Crea un programa que se encargue de calcular el aspect ratio de una imagen a partir de una url.
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reto 6 — Aspect ratio</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b1020;color:#e8ecf7;font-family:Segoe UI,Arial}.slide{width:min(1100px,100%);padding:clamp(24px,5vw,56px);border:1px solid #29334b;border-radius:24px;background:#11182b}.eyebrow{color:#93a4ff;font-weight:bold;letter-spacing:.16em;text-transform:uppercase}.subtitle{color:#aab4ca;line-height:1.6}.code-window{overflow:hidden;border:1px solid #29334b;border-radius:14px;background:#090e19}.bar{padding:14px 18px;border-bottom:1px solid #202a3e;color:#8d99b2}.dots{display:inline-flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#06d6a0}.filename{margin-left:12px}pre{margin:0;padding:24px 32px;overflow:auto;color:#dce5f8;font:500 clamp(.78rem,1.6vw,.96rem)/1.7 Consolas,monospace}.keyword{color:#c792ea}.function{color:#82aaff}.number{color:#f78c6c}.footer{display:flex;justify-content:space-between;margin-top:20px;color:#7f8ba5;font-size:.82rem}</style></head><body><main class="slide"><p class="eyebrow">Programación · Reto 6</p><h1>Aspect ratio de una imagen</h1><p class="subtitle">Descarga una imagen desde una URL, obtiene sus dimensiones y expresa la proporción como fracción reducida.</p><section class="code-window"><div class="bar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="filename">Reto6.py</span></div><pre><code><span class="keyword">import</span> io, math, threading, urllib.request
+<span class="keyword">from</span> dataclasses <span class="keyword">import</span> dataclass
+<span class="keyword">from</span> PIL <span class="keyword">import</span> Image
 
-import io
-import math
-import threading
-import urllib.request
-from dataclasses import dataclass
+<span class="keyword">class</span> <span class="function">Challenge5</span>:
+    <span class="keyword">def</span> <span class="function">aspect_ratio</span>(self, url: str):
+        request = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+        response = urllib.request.urlopen(request)
+        image = Image.open(io.BytesIO(response.read()))
+        width, height = image.size
+        h, k = self._rational_aspect_ratio(height / width)
+        print(f"El aspect ratio es {k}:{h}")
 
-from PIL import Image
-
-
-@dataclass
-class Quadruple:
-    h1: int
-    k1: int
-    h: int
-    k: int
-
-
-class Challenge5:
-
-    def aspect_ratio(self, url: str) -> None:
-
-        def task():
-            aspect_ratio_str = None
-            try:
-                request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(request) as response:
-                    image = Image.open(io.BytesIO(response.read()))
-
-                width, height = image.size
-                h, k = self._rational_aspect_ratio(height / width)
-                aspect_ratio_str = f"{k}:{h}"
-            except Exception:
-                pass
-
-            if aspect_ratio_str is not None:
-                print(f"El aspect ratio es {aspect_ratio_str}")
-            else:
-                print("No se ha podido calcular el aspect ratio")
-
-        threading.Thread(target=task).start()
-
-    def _rational_aspect_ratio(self, aspect_ratio: float):
-        precision = 1.0e-6
-        x = aspect_ratio
-        a = math.floor(x)
-        q = Quadruple(1, 0, a, 1)
-
-        while abs(x - a) > precision * q.k * q.k:
-            x = 1.0 / (x - a)
-            a = math.floor(x)
-            q = Quadruple(q.h, q.k, q.h1 + a * q.h, q.k1 + a * q.k)
-
-        return q.h, q.k
-
-
-Challenge5().aspect_ratio("https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png")
+Challenge5().aspect_ratio(<span class="number">"https://upload.wikimedia.org/..."</span>)</code></pre></section><div class="footer"><span>Una diapositiva · Solución en Python</span><span>Imágenes + URL + fracciones</span></div></main></body></html>

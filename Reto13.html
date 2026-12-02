@@ -1,24 +1,9 @@
-# Enunciado: Escribe una función que reciba un texto y retorne verdadero o falso (Boolean) según sean o no palíndromos.
-# Un Palíndromo es una palabra o expresión que es igual si se lee de izquierda a derecha que de derecha a izquierda.
-# NO se tienen en cuenta los espacios, signos de puntuación y tildes.
-# Ejemplo: Ana lleva al oso la avellana.
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reto 13 — Palíndromos</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b1020;color:#e8ecf7;font-family:Segoe UI,Arial}.slide{width:min(1100px,100%);padding:clamp(24px,5vw,56px);border:1px solid #29334b;border-radius:24px;background:#11182b}.eyebrow{color:#93a4ff;font-weight:bold;letter-spacing:.16em;text-transform:uppercase}.subtitle{color:#aab4ca;line-height:1.6}.code-window{overflow:hidden;border:1px solid #29334b;border-radius:14px;background:#090e19}.bar{padding:14px 18px;border-bottom:1px solid #202a3e;color:#8d99b2}.dots{display:inline-flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dot:nth-child(2);</style></head><body><main class="slide"><p class="eyebrow">Programación · Reto 13</p><h1>Palíndromos</h1><p class="subtitle">Comprueba si una palabra o frase se lee igual de izquierda a derecha que de derecha a izquierda.</p><section class="code-window"><div class="bar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="filename">Reto13.py</span></div><pre><code><span class="keyword">import</span> re, unicodedata
 
-import re
-import unicodedata
+<span class="keyword">def</span> <span class="function">is_palindrome</span>(text: str) -> bool:
+    normalized = unicodedata.normalize(<span class="string">"NFD"</span>, text.lower())
+    normalized = re.sub(<span class="string">r"[^\x00-\x7F]"</span>, <span class="string">""</span>, normalized)
+    normalized = re.sub(<span class="string">r"[^a-z0-9]"</span>, <span class="string">""</span>, normalized)
+    <span class="keyword">return</span> normalized == normalized[::-<span class="number">1</span>]
 
-
-def is_palindrome(text: str) -> bool:
-    normalized_text = unicodedata.normalize("NFD", text.lower())
-    normalized_text = re.sub(r"[^\x00-\x7F]", "", normalized_text)
-    normalized_text = re.sub(r"[^a-z0-9]", "", normalized_text)
-    return normalized_text == normalized_text[::-1]
-
-
-def main():
-    print(is_palindrome("Ana lleva al oso la avellana."))
-    print(is_palindrome("Adivina ya te opina, ya ni miles origina, ya ni cetro me domina, ya ni monarcas, a repaso ni mulato carreta, acaso nicotina, ya ni cita vecino, anima cocina, pedazo gallina, cedazo terso nos retoza de canilla goza, de pánico camina, ónice vaticina, ya ni tocino saca, a terracota luminosa pera, sacra nómina y ánimo de mortecina, ya ni giros elimina, ya ni poeta, ya ni vida"))
-    print(is_palindrome("¿Qué os ha parecido el reto?"))
-
-
-if __name__ == "__main__":
-    main()
+print(<span class="function">is_palindrome</span>(<span class="string">"Ana lleva al oso la avellana."</span>))</code></pre></section><div class="footer"><span>Una diapositiva · Solución en Python</span><span>Normalización + regex</span></div></main></body></html>
