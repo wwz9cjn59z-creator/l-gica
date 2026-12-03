@@ -4,116 +4,223 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Menú de 15 retos para practicar y aprender.">
-  <title>Mis 15 retos</title>
+  <title>Mis 15 retos 🚀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #101323;
-      color: #f5f6ff;
+      --fondo: #14102b;
+      --texto: #fff;
+      --suave: #cfc8ee;
+      font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
     }
-
     * { box-sizing: border-box; }
 
     body {
       min-height: 100vh;
       margin: 0;
-      padding: 48px 20px;
-      background: radial-gradient(ellipse at top, #252b50 0, #101323 58%);
+      padding: 40px 20px 56px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, #ff4fa355 0, transparent 38%),
+        radial-gradient(circle at 88% 14%, #3ee6ff44 0, transparent 40%),
+        radial-gradient(circle at 50% 100%, #ffd23f33 0, transparent 45%),
+        var(--fondo);
     }
 
-    main { width: min(100%, 980px); margin: 0 auto; }
+    /* burbujas flotantes */
+    .burbuja {
+      position: fixed; z-index: 0; border-radius: 50%;
+      filter: blur(2px); opacity: .5; pointer-events: none;
+      animation: flotar 9s ease-in-out infinite;
+    }
+    .b1 { width: 90px; height: 90px; left: 6%; top: 62%; background: #ff4fa3; }
+    .b2 { width: 60px; height: 60px; right: 8%; top: 40%; background: #3ee6ff; animation-delay: -3s; }
+    .b3 { width: 40px; height: 40px; left: 80%; top: 80%; background: #ffd23f; animation-delay: -6s; }
+    @keyframes flotar { 50% { transform: translateY(-28px) rotate(12deg); } }
 
-    header { margin-bottom: 32px; text-align: center; }
+    main { position: relative; z-index: 1; width: min(100%, 1000px); margin: 0 auto; }
 
-    .eyebrow {
-      margin: 0 0 10px;
-      color: #a9afff;
-      font-size: .82rem;
+    header { text-align: center; margin-bottom: 28px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 8vw, 4.6rem);
+      line-height: 1;
       font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff4fa3, #ffd23f, #3ee6ff, #8b5cff, #ff4fa3);
+      background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      animation: arcoiris 8s linear infinite;
     }
+    @keyframes arcoiris { to { background-position: 300% 0; } }
+    .intro { margin: 14px auto 0; max-width: 540px; color: var(--suave); font-size: 1.1rem; line-height: 1.5; }
 
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); }
-    .intro { margin: 12px auto 0; max-width: 560px; color: #b7bbd0; line-height: 1.6; }
+    /* progreso */
+    .progreso {
+      max-width: 560px; margin: 26px auto 0; padding: 14px 18px;
+      border-radius: 20px; background: #ffffff12; border: 2px solid #ffffff22;
+    }
+    .progreso-fila { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+    .barra { height: 14px; margin-top: 10px; border-radius: 99px; background: #ffffff1c; overflow: hidden; }
+    .barra span {
+      display: block; height: 100%; width: 0; border-radius: 99px;
+      background: linear-gradient(90deg, #ff4fa3, #ffd23f, #3ee6ff);
+      transition: width .5s cubic-bezier(.3, 1.4, .5, 1);
+    }
+    .mensaje { margin: 8px 0 0; color: var(--suave); font-size: .95rem; text-align: center; }
 
+    /* tarjetas */
     .retos {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      display: grid; gap: 16px; margin: 32px 0 0; padding: 0; list-style: none;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     }
-
     .reto {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 82px;
-      padding: 16px;
-      border: 1px solid #ffffff1a;
-      border-radius: 16px;
-      background: #ffffff0a;
-      color: inherit;
-      text-decoration: none;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      --c: hsl(var(--h) 95% 62%);
+      --c2: hsl(calc(var(--h) + 40) 95% 58%);
+      position: relative; display: flex; align-items: center; gap: 12px;
+      padding: 14px; border-radius: 22px;
+      background: linear-gradient(135deg, hsl(var(--h) 60% 20% / .9), hsl(calc(var(--h) + 40) 55% 15% / .9));
+      border: 2px solid hsl(var(--h) 90% 60% / .45);
+      box-shadow: 0 6px 0 hsl(var(--h) 70% 30%);
+      transition: transform .18s, box-shadow .18s;
     }
-
-    .reto:hover, .reto:focus-visible {
-      transform: translateY(-3px);
-      border-color: #9da5ff;
-      background: #ffffff14;
-      outline: none;
+    .reto:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 10px 0 hsl(var(--h) 70% 30%), 0 0 24px hsl(var(--h) 100% 60% / .45); }
+    .reto a {
+      display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;
+      color: inherit; text-decoration: none; border-radius: 14px;
     }
-
-    .numero {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      flex: 0 0 44px;
-      place-items: center;
-      border-radius: 12px;
-      background: #777ff0;
-      color: #101323;
-      font-weight: 800;
+    .reto a:focus-visible, .check:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .num {
+      display: grid; place-items: center; width: 50px; height: 50px; flex: 0 0 50px;
+      border-radius: 16px; font-size: 1.4rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--c), var(--c2));
+      color: #1a1030; transform: rotate(-6deg);
     }
+    .texto { font-size: 1.15rem; font-weight: 600; }
+    .check {
+      display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px;
+      border-radius: 50%; border: 2px dashed hsl(var(--h) 90% 70% / .7);
+      background: transparent; color: transparent; font-size: 1.2rem; cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .check:hover { transform: scale(1.15); }
+    .reto.listo { box-shadow: 0 6px 0 hsl(var(--h) 70% 30%), 0 0 20px hsl(var(--h) 100% 60% / .35); }
+    .reto.listo .check { border-style: solid; border-color: transparent; background: var(--c); color: #1a1030; animation: pop .4s; }
+    .reto.listo .texto { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .8; }
+    @keyframes pop { 50% { transform: scale(1.5) rotate(15deg); } }
 
-    .texto { font-weight: 650; }
-    .flecha { margin-left: auto; color: #a9afff; font-size: 1.2rem; }
+    footer { margin-top: 34px; text-align: center; color: var(--suave); }
+    .reiniciar {
+      margin-top: 10px; padding: 8px 16px; border-radius: 99px; cursor: pointer;
+      border: 2px solid #ffffff33; background: transparent; color: inherit; font: inherit; font-size: .9rem;
+    }
+    .reiniciar:hover { background: #ffffff14; }
 
-    footer { margin-top: 28px; color: #9298b2; font-size: .9rem; text-align: center; }
+    .confeti { position: fixed; top: -20px; z-index: 5; pointer-events: none; font-size: 1.6rem; animation: caer linear forwards; }
+    @keyframes caer { to { transform: translateY(110vh) rotate(540deg); } }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="burbuja b1"></div><div class="burbuja b2"></div><div class="burbuja b3"></div>
+
   <main>
     <header>
-      <p class="eyebrow">Zona de práctica</p>
-      <h1>Mis 15 retos</h1>
-      <p class="intro">Elige un reto y ponte a prueba. ¡Puedes completar las actividades en el orden que quieras!</p>
+      <h1>Mis 15 retos 🚀</h1>
+      <p class="intro">Elige un reto y ponte a prueba. Cuando termines uno, toca el círculo para marcarlo como completado.</p>
+
+      <div class="progreso" aria-live="polite">
+        <div class="progreso-fila"><span id="conteo">0 de 15 completados</span><span id="porcentaje">0%</span></div>
+        <div class="barra"><span id="relleno"></span></div>
+        <p class="mensaje" id="mensaje">¡Empieza por el que más te guste!</p>
+      </div>
     </header>
 
-    <nav class="retos" aria-label="Menú de los 15 retos">
-      <a class="reto" href="Reto1.html"><span class="numero">01</span><span class="texto">Reto 1</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto2.html"><span class="numero">02</span><span class="texto">Reto 2</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto3.html"><span class="numero">03</span><span class="texto">Reto 3</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto4.html"><span class="numero">04</span><span class="texto">Reto 4</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto5.html"><span class="numero">05</span><span class="texto">Reto 5</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto6.html"><span class="numero">06</span><span class="texto">Reto 6</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto7.html"><span class="numero">07</span><span class="texto">Reto 7</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto8.html"><span class="numero">08</span><span class="texto">Reto 8</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto9.html"><span class="numero">09</span><span class="texto">Reto 9</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto10.html"><span class="numero">10</span><span class="texto">Reto 10</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto11.html"><span class="numero">11</span><span class="texto">Reto 11</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto12.html"><span class="numero">12</span><span class="texto">Reto 12</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto13.html"><span class="numero">13</span><span class="texto">Reto 13</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto14.html"><span class="numero">14</span><span class="texto">Reto 14</span><span class="flecha" aria-hidden="true">→</span></a>
-      <a class="reto" href="Reto15.html"><span class="numero">15</span><span class="texto">Reto 15</span><span class="flecha" aria-hidden="true">→</span></a>
-    </nav>
+    <ul class="retos" id="retos"></ul>
 
-    <footer>¡Un reto a la vez: tú puedes!</footer>
+    <footer>
+      <div>¡Un reto a la vez: tú puedes! 💪</div>
+      <button class="reiniciar" id="reiniciar" type="button">Reiniciar progreso</button>
+    </footer>
   </main>
+
+  <script>
+    const TOTAL = 15;
+    const CLAVE = "retos-completados";
+    const lista = document.getElementById("retos");
+    let hechos = new Set();
+
+    try { hechos = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch (e) {}
+    const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...hechos])); } catch (e) {} };
+
+    const frases = [
+      "¡Empieza por el que más te guste!",
+      "¡Buen comienzo, sigue así!",
+      "¡Vas con todo, no pares!",
+      "¡Ya casi llegas a la mitad!",
+      "¡Más de la mitad! Eres una máquina 🔥",
+      "¡Última recta, ya casi!",
+      "¡LO LOGRASTE! Los 15 retos completados 🏆"
+    ];
+
+    for (let i = 1; i <= TOTAL; i++) {
+      const li = document.createElement("li");
+      li.className = "reto";
+      li.style.setProperty("--h", (i - 1) * 24 + 330);
+      li.innerHTML =
+        `<a href="Reto${i}.html"><span class="num">${i}</span><span class="texto">Reto ${i}</span></a>` +
+        `<button class="check" type="button" aria-pressed="false" aria-label="Marcar el reto ${i} como completado">✓</button>`;
+      li.querySelector(".check").addEventListener("click", () => alternar(i));
+      lista.appendChild(li);
+    }
+
+    function pintar() {
+      [...lista.children].forEach((li, idx) => {
+        const ok = hechos.has(idx + 1);
+        li.classList.toggle("listo", ok);
+        li.querySelector(".check").setAttribute("aria-pressed", ok);
+      });
+      const n = hechos.size, pct = Math.round(n / TOTAL * 100);
+      document.getElementById("conteo").textContent = `${n} de ${TOTAL} completados`;
+      document.getElementById("porcentaje").textContent = pct + "%";
+      document.getElementById("relleno").style.width = pct + "%";
+      document.getElementById("mensaje").textContent =
+        frases[n === TOTAL ? 6 : Math.min(5, Math.floor(n / 3) + (n > 0 ? 1 : 0))];
+    }
+
+    function alternar(i) {
+      hechos.has(i) ? hechos.delete(i) : hechos.add(i);
+      guardar(); pintar();
+      if (hechos.size === TOTAL && hechos.has(i)) lluvia();
+    }
+
+    function lluvia() {
+      const cosas = ["🎉", "⭐", "🎊", "✨", "🏆", "💜", "🌈"];
+      for (let k = 0; k < 40; k++) {
+        const e = document.createElement("span");
+        e.className = "confeti";
+        e.textContent = cosas[k % cosas.length];
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+        e.style.animationDelay = Math.random() * 0.8 + "s";
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 6500);
+      }
+    }
+
+    document.getElementById("reiniciar").addEventListener("click", () => {
+      if (confirm("¿Seguro que quieres borrar tu progreso?")) { hechos.clear(); guardar(); pintar(); }
+    });
+
+    pintar();
+  </script>
 </body>
 </html>
