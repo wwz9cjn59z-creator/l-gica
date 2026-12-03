@@ -1,14 +1,260 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reto 8 — Contar palabras</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b1020;color:#e8ecf7;font-family:Segoe UI,Arial}.slide{width:min(1100px,100%);padding:clamp(24px,5vw,56px);border:1px solid #29334b;border-radius:24px;background:#11182b}.eyebrow{color:#93a4ff;font-weight:bold;letter-spacing:.16em;text-transform:uppercase}.subtitle{color:#aab4ca;line-height:1.6}.code-window{overflow:hidden;border:1px solid #29334b;border-radius:14px;background:#090e19}.bar{padding:14px 18px;border-bottom:1px solid #202a3e;color:#8d99b2}.dots{display:inline-flex;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#06d6a0}.filename{margin-left:12px}pre{margin:0;padding:24px 32px;overflow:auto;color:#dce5f8;font:500 clamp(.78rem,1.6vw,.96rem)/1.7 Consolas,monospace}.keyword{color:#c792ea}.function{color:#82aaff}.string{color:#c3e88d}.footer{display:flex;justify-content:space-between;margin-top:20px;color:#7f8ba5;font-size:.82rem}</style></head><body><main class="slide"><p class="eyebrow">Programación · Reto 8</p><h1>Contar palabras</h1><p class="subtitle">Cuenta cuántas veces aparece cada palabra, normaliza mayúsculas y minúsculas y elimina los signos de puntuación.</p><section class="code-window"><div class="bar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="filename">Reto8.py</span></div><pre><code><span class="keyword">import</span> re
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reto 8: Contar palabras resuelto en Python.">
+  <title>Reto 8 — Contar palabras 📝</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --fondo: #14102b;
+      --texto: #fff;
+      --suave: #cfc8ee;
+      --h: 300; /* cambia este número para igualarlo al color de la tarjeta del Reto 8 en el menú */
+      --c: hsl(var(--h) 95% 62%);
+      --c2: hsl(calc(var(--h) + 40) 95% 58%);
+      font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+    }
+    * { box-sizing: border-box; }
 
-<span class="keyword">def</span> <span class="function">count_words</span>(text: str):
-    words = {}
-    clean = re.sub(<span class="string">r"[^a-z0-9]"</span>, <span class="string">" "</span>, text.lower()).split(<span class="string">" "</span>)
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px 56px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, #ff4fa355 0, transparent 38%),
+        radial-gradient(circle at 88% 14%, #3ee6ff44 0, transparent 40%),
+        radial-gradient(circle at 50% 100%, #ffd23f33 0, transparent 45%),
+        var(--fondo);
+    }
 
-    <span class="keyword">for</span> key in clean:
-        <span class="keyword">if</span> <span class="keyword">not</span> key: <span class="keyword">continue</span>
-        words[key] = words.get(key, <span class="number">0</span>) + <span class="number">1</span>
+    /* burbujas flotantes */
+    .burbuja {
+      position: fixed; z-index: 0; border-radius: 50%;
+      filter: blur(2px); opacity: .5; pointer-events: none;
+      animation: flotar 9s ease-in-out infinite;
+    }
+    .b1 { width: 90px; height: 90px; left: 6%; top: 62%; background: #ff4fa3; }
+    .b2 { width: 60px; height: 60px; right: 8%; top: 40%; background: #3ee6ff; animation-delay: -3s; }
+    .b3 { width: 40px; height: 40px; left: 80%; top: 80%; background: #ffd23f; animation-delay: -6s; }
+    @keyframes flotar { 50% { transform: translateY(-28px) rotate(12deg); } }
 
-    <span class="keyword">for</span> word, count in words.items():
-        print(f<span class="string">"{word} se ha repetido {count} veces"</span>)
+    main { position: relative; z-index: 1; width: min(100%, 1000px); margin: 0 auto; }
 
-count_words(<span class="string">"Hola, mi nombre es BraiS."</span>)</code></pre></section><div class="footer"><span>Una diapositiva · Solución en Python</span><span>Expresiones regulares + diccionarios</span></div></main></body></html>
+    /* botón volver */
+    .volver {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 99px;
+      border: 2px solid #ffffff33; color: inherit; text-decoration: none; font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .volver:hover { background: #ffffff14; transform: translateX(-3px); }
+    .volver:focus-visible, .marcar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    header { text-align: center; margin: 22px 0 28px; }
+    .etiqueta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 600; color: var(--suave); font-size: 1.05rem;
+    }
+    .num {
+      display: grid; place-items: center; width: 50px; height: 50px;
+      border-radius: 16px; font-size: 1.4rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--c), var(--c2));
+      color: #1a1030; transform: rotate(-6deg);
+    }
+    h1 {
+      margin: 14px 0 0;
+      font-size: clamp(2.4rem, 8vw, 4.6rem);
+      line-height: 1;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff4fa3, #ffd23f, #3ee6ff, #8b5cff, #ff4fa3);
+      background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      animation: arcoiris 8s linear infinite;
+    }
+    @keyframes arcoiris { to { background-position: 300% 0; } }
+    .intro { margin: 14px auto 0; max-width: 620px; color: var(--suave); font-size: 1.1rem; line-height: 1.5; }
+    .intro strong { color: #fff; }
+
+    /* reglas como mini tarjetas */
+    .reglas {
+      display: grid; gap: 14px; margin: 0 0 24px; padding: 0; list-style: none;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .regla {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 20px;
+      background: linear-gradient(135deg, hsl(var(--rh) 60% 20% / .9), hsl(calc(var(--rh) + 40) 55% 15% / .9));
+      border: 2px solid hsl(var(--rh) 90% 60% / .45);
+      box-shadow: 0 6px 0 hsl(var(--rh) 70% 30%);
+      font-weight: 600;
+    }
+    .regla .mini {
+      display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px;
+      border-radius: 14px; font-weight: 700; color: #1a1030;
+      background: linear-gradient(135deg, hsl(var(--rh) 95% 62%), hsl(calc(var(--rh) + 40) 95% 58%));
+      transform: rotate(-6deg);
+    }
+
+    /* ventana de código */
+    .code-window {
+      overflow: hidden; border-radius: 22px;
+      background: linear-gradient(135deg, hsl(var(--h) 60% 12% / .95), hsl(calc(var(--h) + 40) 55% 9% / .95));
+      border: 2px solid hsl(var(--h) 90% 60% / .45);
+      box-shadow: 0 8px 0 hsl(var(--h) 70% 30%), 0 0 30px hsl(var(--h) 100% 60% / .25);
+    }
+    .window-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 14px 18px; border-bottom: 2px solid #ffffff18;
+      color: var(--suave); font-weight: 600; font-size: .95rem;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot:nth-child(1) { background: #ff4fa3; }
+    .dot:nth-child(2) { background: #ffd23f; }
+    .dot:nth-child(3) { background: #3ee6ff; }
+    .filename { margin-left: 8px; }
+
+    pre {
+      margin: 0; overflow-x: auto;
+      padding: 24px clamp(16px, 3vw, 32px) 28px;
+      color: #f1ecff;
+      font: 500 clamp(.8rem, 1.6vw, 1rem)/1.7 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      tab-size: 4;
+    }
+    .keyword { color: #ff8fc8; }
+    .function { color: #6ff0ff; }
+    .string { color: #ffe27a; }
+    .number { color: #ffb36b; }
+    .operator { color: #b9a4ff; }
+    .comment { color: #8f86b8; font-style: italic; }
+
+    footer { margin-top: 34px; text-align: center; color: var(--suave); }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .chip {
+      padding: 6px 14px; border-radius: 99px;
+      background: #ffffff12; border: 2px solid #ffffff22; font-size: .95rem;
+    }
+    .marcar {
+      padding: 12px 22px; border-radius: 99px; cursor: pointer;
+      border: 2px dashed hsl(var(--h) 90% 70% / .7);
+      background: transparent; color: inherit; font: inherit; font-weight: 600; font-size: 1.05rem;
+      transition: transform .2s, background .2s;
+    }
+    .marcar:hover { transform: scale(1.05); background: #ffffff10; }
+    .marcar.listo {
+      border-style: solid; border-color: transparent;
+      background: linear-gradient(135deg, var(--c), var(--c2)); color: #1a1030;
+      animation: pop .4s;
+    }
+    @keyframes pop { 50% { transform: scale(1.15) rotate(-3deg); } }
+
+    .confeti { position: fixed; top: -20px; z-index: 5; pointer-events: none; font-size: 1.6rem; animation: caer linear forwards; }
+    @keyframes caer { to { transform: translateY(110vh) rotate(540deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="burbuja b1"></div><div class="burbuja b2"></div><div class="burbuja b3"></div>
+
+  <main>
+    <a class="volver" href="index.html">← Volver a mis retos</a>
+
+    <header>
+      <div class="etiqueta"><span class="num">8</span> Programación · Reto 8</div>
+      <h1>Contar palabras</h1>
+      <p class="intro">Cuenta <strong>cuántas veces aparece cada palabra</strong>, normaliza mayúsculas y minúsculas y elimina los signos de puntuación.</p>
+    </header>
+
+    <ul class="reglas" aria-label="Reglas del reto">
+      <li class="regla" style="--rh: 330"><span class="mini">#</span> cuenta cada palabra</li>
+      <li class="regla" style="--rh: 40"><span class="mini">aA</span> todo en minúsculas</li>
+      <li class="regla" style="--rh: 180"><span class="mini">,.!</span> sin signos de puntuación</li>
+      <li class="regla" style="--rh: 260"><span class="mini">{ }</span> usa un diccionario</li>
+    </ul>
+
+    <section class="code-window" aria-label="Código Python">
+      <div class="window-bar" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="filename">Reto8.py</span>
+      </div>
+      <pre><code><span class="keyword">import</span> re
+
+
+<span class="keyword">def</span> <span class="function">count_words</span>(text: <span class="function">str</span>):
+    words <span class="operator">=</span> {}
+    clean <span class="operator">=</span> re.<span class="function">sub</span>(<span class="string">r"[^a-z0-9]"</span>, <span class="string">" "</span>, text.<span class="function">lower</span>()).<span class="function">split</span>(<span class="string">" "</span>)
+
+    <span class="keyword">for</span> key <span class="keyword">in</span> clean:
+        <span class="keyword">if</span> <span class="keyword">not</span> key:
+            <span class="keyword">continue</span>
+        words[key] <span class="operator">=</span> words.<span class="function">get</span>(key, <span class="number">0</span>) <span class="operator">+</span> <span class="number">1</span>
+
+    <span class="keyword">for</span> word, count <span class="keyword">in</span> words.<span class="function">items</span>():
+        <span class="function">print</span>(<span class="string">f"{word} se ha repetido {count} veces"</span>)
+
+
+<span class="function">count_words</span>(<span class="string">"Hola, mi nombre es BraiS."</span>)</code></pre>
+    </section>
+
+    <footer>
+      <div class="chips">
+        <span class="chip">🐍 Python</span>
+        <span class="chip">🔍 Regex</span>
+        <span class="chip">📖 Diccionarios</span>
+        <span class="chip">🔤 Cadenas</span>
+      </div>
+      <button class="marcar" id="marcar" type="button" aria-pressed="false">Marcar como completado ✓</button>
+    </footer>
+  </main>
+
+  <script>
+    // Usa la misma clave que el menú, así el progreso se comparte
+    const CLAVE = "retos-completados";
+    const RETO = 8;
+    const boton = document.getElementById("marcar");
+    let hechos = new Set();
+    try { hechos = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch (e) {}
+    const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...hechos])); } catch (e) {} };
+
+    function pintar() {
+      const ok = hechos.has(RETO);
+      boton.classList.toggle("listo", ok);
+      boton.setAttribute("aria-pressed", ok);
+      boton.textContent = ok ? "¡Completado! 🎉" : "Marcar como completado ✓";
+    }
+
+    function lluvia() {
+      const cosas = ["🎉", "⭐", "🎊", "✨", "💜", "🌈"];
+      for (let k = 0; k < 25; k++) {
+        const e = document.createElement("span");
+        e.className = "confeti";
+        e.textContent = cosas[k % cosas.length];
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+        e.style.animationDelay = Math.random() * 0.8 + "s";
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 6500);
+      }
+    }
+
+    boton.addEventListener("click", () => {
+      if (hechos.has(RETO)) { hechos.delete(RETO); }
+      else { hechos.add(RETO); lluvia(); }
+      guardar(); pintar();
+    });
+
+    pintar();
+  </script>
+</body>
+</html>
